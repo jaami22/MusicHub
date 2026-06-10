@@ -1,39 +1,28 @@
 import Image from "next/image";
 import SongCard from "@/components/SongCard";
-import SongCard from "@/components/SongCard";
 import { songs } from "@/data/songs";
 export default function HomePage() {
   return (
-    <main className="p-5">
+    <main className="p-10">
 
-      <h1 className="text-3xl font-bold mb-6">
+      <h1 className="text-4xl font-bold mb-4">
         My Malayalam Music Collection
       </h1>
+
       <p className="mb-8">
         Discover songs based on different moods.
       </p>
 
-      <h2 className="text-2xl font-semibold mb-4">
-        Featured Songs
-      </h2>
-
-
-      <SongCard
-        title="Malare"
-        artist="Vijay Yesudas"
-      />
-
-      <SongCard
-        title="Pavizha Mazha"
-        artist="KS Harisankar"
-      />
-
-      <SongCard
-        title="Aaradhike"
-        artist="Sooraj Santhosh"
-      />
+      <section>
+        {songs.map((song) => (
+          <SongCard
+            key={song.id}
+            title={song.title}
+            artist={song.artist}
+          />
+        ))}
+      </section>
 
     </main>
   );
 }
-   
