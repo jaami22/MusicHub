@@ -19,6 +19,7 @@ export default function HomePage() {
             key={song.id}
             title={song.title}
             artist={song.artist}
+             mood={song.mood}
           />
         ))}
       </section>
